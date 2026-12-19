@@ -33,8 +33,9 @@ Veze između entiteta čuvaju se preko ID-jeva.
 - `PosetilacDAO`, `KupovinaDAO`, `IzdavacDAO`
 - Konzola: `PosetilacMeni`, `KupovinaMeni`, `IzdavacMeni`
 - `Unos` (validacija unosa sa tastature)
+-  Serijalizacija (ToLine/FromLine) za Posetilac, Kupovina i Izdavac
 
 ## Pokretanje
 1. Klonirati repozitorijum.
-2. Otvoriti `SajamKnjiga/SajamKnjiga.sln` u Visual Studiju 2026.
+2. Otvoriti `SajamKnjiga/SajamKnjiga.slnx` u Visual Studiju 2026.
 3. Pokrenuti projekat `ConsoleApp` (F5).
