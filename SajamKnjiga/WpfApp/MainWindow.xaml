@@ -5,8 +5,48 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WpfApp"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Sajam knjiga"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <!-- Meni (Bogdan) -->
+        <Menu DockPanel.Dock="Top" x:Name="GlavniMeni">
+        </Menu>
 
-    </Grid>
+        <!-- Toolbar (Aleksa) -->
+        <ToolBarTray DockPanel.Dock="Top">
+            <ToolBar x:Name="GlavniToolbar">
+            </ToolBar>
+        </ToolBarTray>
+
+        <!-- Status bar (Bogdan) -->
+        <StatusBar DockPanel.Dock="Bottom" x:Name="GlavniStatusBar">
+        </StatusBar>
+
+        <!-- Tabovi sa tabelama -->
+        <TabControl x:Name="Tabovi">
+            <TabItem Header="Posetioci" x:Name="TabPosetioci">
+                <DataGrid x:Name="PosetiociDataGrid"
+                          AutoGenerateColumns="False"
+                          SelectionMode="Single"
+                          IsReadOnly="True">
+                </DataGrid>
+            </TabItem>
+
+            <TabItem Header="Autori" x:Name="TabAutori">
+                <DataGrid x:Name="AutoriDataGrid"
+                          AutoGenerateColumns="False"
+                          SelectionMode="Single"
+                          IsReadOnly="True">
+                </DataGrid>
+            </TabItem>
+
+            <TabItem Header="Knjige" x:Name="TabKnjige">
+                <DataGrid x:Name="KnjigeDataGrid"
+                          AutoGenerateColumns="False"
+                          SelectionMode="Single"
+                          IsReadOnly="True">
+                </DataGrid>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
 </Window>
