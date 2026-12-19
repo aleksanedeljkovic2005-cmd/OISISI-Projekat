@@ -1,4 +1,5 @@
 ﻿using Core.Utils;
+using Core.Observer;
 
 namespace Core.DAO
 {
@@ -6,6 +7,7 @@ namespace Core.DAO
     {
         private readonly string imeFajla;
         protected List<T> lista;
+        public Subject Subject { get; } = new Subject();
 
         protected BaseDAO(string imeFajla)
         {
@@ -38,6 +40,7 @@ namespace Core.DAO
             objekat.Id = SledeciId();
             lista.Add(objekat);
             SacuvajSve();
+            Subject.NotifyObservers();
         }
 
         public bool Izmeni(T objekat)
@@ -48,6 +51,7 @@ namespace Core.DAO
 
             lista[index] = objekat;
             SacuvajSve();
+            Subject.NotifyObservers();
             return true;
         }
 
@@ -59,6 +63,7 @@ namespace Core.DAO
 
             lista.Remove(objekat);
             SacuvajSve();
+            Subject.NotifyObservers();
             return true;
         }
     }
