@@ -4,11 +4,13 @@ namespace Core.Utils
 {
     public static class Serializer<T> where T : ISerializable, new()
     {
-        private static readonly string DataFolder = "Data";
+        private static readonly char S = Path.DirectorySeparatorChar;
+        private static readonly string DataFolder =
+            ".." + S + ".." + S + ".." + S + ".." + S + "ConsoleApp" + S + "Data";
 
         private static string Putanja(string imeFajla)
         {
-            return DataFolder + Path.DirectorySeparatorChar + imeFajla;
+            return DataFolder + S + imeFajla;
         }
 
         public static List<T> Ucitaj(string imeFajla)

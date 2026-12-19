@@ -1,4 +1,5 @@
 <Solution>
   <Project Path="ConsoleApp/ConsoleApp.csproj" />
   <Project Path="Core/Core.csproj" />
+  <Project Path="WpfApp/WpfApp.csproj" Id="49c144b5-2768-4e6f-a30b-b857f35fc485" />
 </Solution>
