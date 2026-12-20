@@ -7,6 +7,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
 using WpfApp.DTO;
+using WpfApp.Views;
 
 namespace WpfApp
 {
@@ -160,14 +161,16 @@ namespace WpfApp
 
         private void OpenIzdavaci_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(this, "Prozor za izdavače – uskoro.", "Sajam knjiga");
+            IzdavaciWindow prozor = new IzdavaciWindow { Owner = this };
+            prozor.ShowDialog();
         }
 
         private void Close_Click(object sender, RoutedEventArgs e) => Close();
 
         private void About_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(this, "About – uskoro.", "Sajam knjiga");
+            AboutWindow prozor = new AboutWindow { Owner = this };
+            prozor.ShowDialog();
         }
 
         // ===== STATUS BAR (Bogdan) =====
