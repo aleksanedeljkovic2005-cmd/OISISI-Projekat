@@ -17,6 +17,9 @@ namespace WpfApp
         public ObservableCollection<PosetilacDTO> Posetioci { get; } = new ObservableCollection<PosetilacDTO>();
         public PosetilacDTO? IzabraniPosetilac { get; set; }
         private readonly PosetilacController posetilacController = new PosetilacController();
+        public ObservableCollection<AutorDTO> Autori { get; } = new ObservableCollection<AutorDTO>();
+        public AutorDTO? IzabraniAutor { get; set; }
+        private readonly AutorController autorController = new AutorController();
 
         public MainWindow()
         {
@@ -28,6 +31,7 @@ namespace WpfApp
             // NOVO: MVC + Observer
             DataContext = this;
             posetilacController.Subscribe(this);
+            autorController.Subscribe(this);
             Update();
 
             // status bar: sat koji se osvezava svake sekunde
@@ -44,6 +48,7 @@ namespace WpfApp
         public void Update()
         {
             OsveziPosetioce();
+            OsveziAutore();
         }
 
         private void OsveziPosetioce()
@@ -51,6 +56,14 @@ namespace WpfApp
             Posetioci.Clear();
             foreach (Posetilac p in posetilacController.VratiSve())
                 Posetioci.Add(new PosetilacDTO(p, posetilacController.NadjiAdresu(p.AdresaId)));
+        }
+
+
+        private void OsveziAutore()
+        {
+            Autori.Clear();
+            foreach (Autor a in autorController.VratiSve())
+                Autori.Add(new AutorDTO(a, autorController.NadjiAdresu(a.AdresaId)));
         }
 
         // ===== TOOLBAR (Aleksa) =====
