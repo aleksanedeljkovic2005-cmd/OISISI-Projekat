@@ -132,6 +132,20 @@ namespace WpfApp
         {
             if (Tabovi.SelectedItem == TabPosetioci)
             {
+                if (IzabraniPosetilac == null)
+                {
+                    MessageBox.Show(this, "Izaberite posetioca u tabeli.", "Sajam knjiga",
+                                    MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+
+                MessageBoxResult odgovor = MessageBox.Show(this,
+                    $"Da li ste sigurni da želite da obrišete posetioca {IzabraniPosetilac.Ime} {IzabraniPosetilac.Prezime}?\n\n" +
+                    "Biće obrisane i sve njegove kupovine.",
+                    "Brisanje posetioca", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+
+                if (odgovor == MessageBoxResult.Yes)
+                    posetilacController.Obrisi(IzabraniPosetilac.Id);
             }
             else if (Tabovi.SelectedItem == TabAutori)
             {
