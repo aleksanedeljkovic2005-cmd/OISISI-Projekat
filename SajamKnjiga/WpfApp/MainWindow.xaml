@@ -15,6 +15,38 @@
         <!-- Toolbar (Aleksa) -->
         <ToolBarTray DockPanel.Dock="Top">
             <ToolBar x:Name="GlavniToolbar">
+                <Button ToolTip="Dodaj novi entitet na otvorenom tabu" Click="ToolbarDodaj_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE710;" FontSize="16" VerticalAlignment="Center"/>
+                        <TextBlock Text="Dodaj" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button ToolTip="Izmeni izabrani entitet" Click="ToolbarIzmeni_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE70F;" FontSize="16" VerticalAlignment="Center"/>
+                        <TextBlock Text="Izmeni" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Button ToolTip="Obriši izabrani entitet" Click="ToolbarObrisi_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" FontSize="16" VerticalAlignment="Center"/>
+                        <TextBlock Text="Obriši" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
+
+                <Separator/>
+
+                <TextBox x:Name="PretragaTextBox" Width="200" VerticalContentAlignment="Center"
+                         ToolTip="Unesite tekst za pretragu"/>
+
+                <Button ToolTip="Pretraži otvoreni tab" Click="ToolbarPretraga_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" FontSize="16" VerticalAlignment="Center"/>
+                        <TextBlock Text="Pretraga" Margin="5,0,0,0" VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Button>
             </ToolBar>
         </ToolBarTray>
 
