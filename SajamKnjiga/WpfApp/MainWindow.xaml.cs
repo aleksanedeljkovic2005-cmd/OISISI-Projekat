@@ -197,7 +197,23 @@ namespace WpfApp
             }
             else if (Tabovi.SelectedItem == TabKnjige)
             {
-                MessageBox.Show(this, "Brisanje knjige – uskoro.", "Sajam knjiga");
+                if (IzabranaKnjiga == null)
+                {
+                    MessageBox.Show(this, "Izaberite knjigu u tabeli.", "Sajam knjiga",
+                                    MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+
+                int brojKupovina = knjigaController.BrojKupovinaKnjige(IzabranaKnjiga.Id);
+
+                MessageBoxResult odgovor = MessageBox.Show(this,
+                    $"Da li ste sigurni da želite da obrišete knjigu \"{IzabranaKnjiga.Naziv}\"?\n\n" +
+                    $"Biće obrisano i {brojKupovina} kupovina ove knjige, a knjiga će biti uklonjena " +
+                    "kod autora, izdavača i sa lista želja.",
+                    "Brisanje knjige", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+
+                if (odgovor == MessageBoxResult.Yes)
+                    knjigaController.Obrisi(IzabranaKnjiga.Id);
             }
         }
 
