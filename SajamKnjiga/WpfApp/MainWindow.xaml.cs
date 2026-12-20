@@ -156,7 +156,8 @@ namespace WpfApp
 
         private void About_Click(object sender, RoutedEventArgs e)
         {
-            MessageBox.Show(this, "About – uskoro.", "Sajam knjiga");
+            AboutWindow prozor = new AboutWindow { Owner = this };
+            prozor.ShowDialog();
         }
 
         // ===== STATUS BAR (Bogdan) =====
