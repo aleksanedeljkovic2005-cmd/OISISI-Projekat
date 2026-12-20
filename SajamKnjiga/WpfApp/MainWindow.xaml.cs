@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using Core.DAO;
+using System.Windows;
 
 namespace WpfApp
 {
@@ -11,6 +12,8 @@ namespace WpfApp
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
         }
+
+        // ===== TOOLBAR (Aleksa) =====
 
         private void ToolbarDodaj_Click(object sender, RoutedEventArgs e)
         {
@@ -31,6 +34,8 @@ namespace WpfApp
         {
             Pretrazi(PretragaTextBox.Text);
         }
+
+        // ===== ZAJEDNICKE METODE (zovu ih i Menu i Toolbar) =====
 
         public void Dodaj()
         {
@@ -78,6 +83,39 @@ namespace WpfApp
         public void Pretrazi(string tekst)
         {
             MessageBox.Show(this, $"Pretraga za \"{tekst}\" – uskoro.", "Sajam knjiga");
+        }
+
+        // ===== MENU BAR (Bogdan) =====
+
+        private void New_Click(object sender, RoutedEventArgs e) => Dodaj();
+        private void Edit_Click(object sender, RoutedEventArgs e) => Izmeni();
+        private void Delete_Click(object sender, RoutedEventArgs e) => Obrisi();
+
+        private void Save_Click(object sender, RoutedEventArgs e)
+        {
+            Skladiste.Posetioci.SacuvajSve();
+            Skladiste.Kupovine.SacuvajSve();
+            Skladiste.Izdavaci.SacuvajSve();
+            Skladiste.Adrese.SacuvajSve();
+            Skladiste.Autori.SacuvajSve();
+            Skladiste.Knjige.SacuvajSve();
+            MessageBox.Show(this, "Podaci su sačuvani.", "Sajam knjiga", MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        private void OpenPosetioci_Click(object sender, RoutedEventArgs e) => Tabovi.SelectedItem = TabPosetioci;
+        private void OpenKnjige_Click(object sender, RoutedEventArgs e) => Tabovi.SelectedItem = TabKnjige;
+        private void OpenAutori_Click(object sender, RoutedEventArgs e) => Tabovi.SelectedItem = TabAutori;
+
+        private void OpenIzdavaci_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show(this, "Prozor za izdavače – uskoro.", "Sajam knjiga");
+        }
+
+        private void Close_Click(object sender, RoutedEventArgs e) => Close();
+
+        private void About_Click(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show(this, "About – uskoro.", "Sajam knjiga");
         }
     }
 }
