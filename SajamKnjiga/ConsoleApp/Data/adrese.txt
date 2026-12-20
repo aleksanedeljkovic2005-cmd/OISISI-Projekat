@@ -2,4 +2,4 @@
 2|Knez Mihailova|5a|Beograd|Srbija
 3|Trg slobode|1|Subotica|Srbija
 4|Crvenih Fenjera|67|Prag|Ceska
-5|Kralja Petra|7|Beograd|Srbija
+5|Kralja Aleksandra|7|Beograd|Srbija

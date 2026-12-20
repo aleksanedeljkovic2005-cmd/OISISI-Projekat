@@ -133,7 +133,14 @@ namespace WpfApp
             }
             else if (Tabovi.SelectedItem == TabAutori)
             {
-                MessageBox.Show(this, "Izmena autora – uskoro.", "Sajam knjiga");
+                if (IzabraniAutor == null)
+                {
+                    MessageBox.Show(this, "Izaberite autora u tabeli.", "Sajam knjiga",
+                                    MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                AutorWindow prozor = new AutorWindow(autorController, IzabraniAutor.Id) { Owner = this };
+                prozor.ShowDialog();
             }
             else if (Tabovi.SelectedItem == TabKnjige)
             {
