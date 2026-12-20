@@ -168,7 +168,32 @@ namespace WpfApp
             }
             else if (Tabovi.SelectedItem == TabAutori)
             {
-                MessageBox.Show(this, "Brisanje autora – uskoro.", "Sajam knjiga");
+                if (IzabraniAutor == null)
+                {
+                    MessageBox.Show(this, "Izaberite autora u tabeli.", "Sajam knjiga",
+                                    MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+
+                Izdavac? izdavac = autorController.IzdavacKomeJeSef(IzabraniAutor.Id);
+                if (izdavac != null)
+                {
+                    MessageBox.Show(this,
+                        $"Autor {IzabraniAutor.Ime} {IzabraniAutor.Prezime} je šef izdavača \"{izdavac.Naziv}\" i ne može biti obrisan.\n\n" +
+                        "Prvo postavite drugog šefa tom izdavaču.",
+                        "Brisanje autora", MessageBoxButton.OK, MessageBoxImage.Warning);
+                    return;
+                }
+
+                int brojKnjiga = autorController.BrojKnjigaAutora(IzabraniAutor.Id);
+
+                MessageBoxResult odgovor = MessageBox.Show(this,
+                    $"Da li ste sigurni da želite da obrišete autora {IzabraniAutor.Ime} {IzabraniAutor.Prezime}?\n\n" +
+                    $"Autor će biti uklonjen iz {brojKnjiga} knjiga.",
+                    "Brisanje autora", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+
+                if (odgovor == MessageBoxResult.Yes)
+                    autorController.Obrisi(IzabraniAutor.Id);
             }
             else if (Tabovi.SelectedItem == TabKnjige)
             {
