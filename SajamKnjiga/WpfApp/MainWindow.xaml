@@ -136,7 +136,16 @@
                 <DataGrid x:Name="PosetiociDataGrid"
                           AutoGenerateColumns="False"
                           SelectionMode="Single"
-                          IsReadOnly="True">
+                          IsReadOnly="True"
+                          ItemsSource="{Binding Posetioci}"
+                          SelectedItem="{Binding IzabraniPosetilac}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Br. članske karte" Binding="{Binding BrojClanskeKarte}" Width="Auto"/>
+                        <DataGridTextColumn Header="Ime" Binding="{Binding Ime}" Width="*"/>
+                        <DataGridTextColumn Header="Prezime" Binding="{Binding Prezime}" Width="*"/>
+                        <DataGridTextColumn Header="Adresa" Binding="{Binding AdresaTekst}" Width="2*"/>
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="Auto"/>
+                    </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
 

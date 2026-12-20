@@ -1,12 +1,22 @@
-﻿using Core.DAO;
+﻿using Core.Controllers;
+using Core.DAO;
+using Core.Models;
+using Core.Observer;
+using System.Collections.ObjectModel;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
+using WpfApp.DTO;
 
 namespace WpfApp
 {
-    public partial class MainWindow : Window
+    public partial class MainWindow : Window, IObserver   // NOVO: IObserver
     {
+        // NOVO: podaci za tabelu posetilaca
+        public ObservableCollection<PosetilacDTO> Posetioci { get; } = new ObservableCollection<PosetilacDTO>();
+        public PosetilacDTO? IzabraniPosetilac { get; set; }
+        private readonly PosetilacController posetilacController = new PosetilacController();
+
         public MainWindow()
         {
             InitializeComponent();
@@ -14,12 +24,32 @@ namespace WpfApp
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
 
+            // NOVO: MVC + Observer
+            DataContext = this;
+            posetilacController.Subscribe(this);
+            Update();
+
             // status bar: sat koji se osvezava svake sekunde
             OsveziSat();
             DispatcherTimer tajmer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
             tajmer.Tick += (s, e) => OsveziSat();
             tajmer.Start();
             OsveziNazivTaba();
+        }
+
+        // ===== OBSERVER (NOVO) =====
+
+        // poziva se kad god se podaci promene; Aleksa ovde dodaje OsveziAutore() i OsveziKnjige()
+        public void Update()
+        {
+            OsveziPosetioce();
+        }
+
+        private void OsveziPosetioce()
+        {
+            Posetioci.Clear();
+            foreach (Posetilac p in posetilacController.VratiSve())
+                Posetioci.Add(new PosetilacDTO(p, posetilacController.NadjiAdresu(p.AdresaId)));
         }
 
         // ===== TOOLBAR (Aleksa) =====
