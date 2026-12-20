@@ -110,7 +110,8 @@ namespace WpfApp
             }
             else if (Tabovi.SelectedItem == TabAutori)
             {
-                MessageBox.Show(this, "Dodavanje autora – uskoro.", "Sajam knjiga");
+                AutorWindow prozor = new AutorWindow(autorController) { Owner = this };
+                prozor.ShowDialog();
             }
             else if (Tabovi.SelectedItem == TabKnjige)
             {
