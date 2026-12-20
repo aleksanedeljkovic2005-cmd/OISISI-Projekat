@@ -114,10 +114,24 @@
 
         <!-- Status bar (Bogdan) -->
         <StatusBar DockPanel.Dock="Bottom" x:Name="GlavniStatusBar">
+            <StatusBarItem>
+                <TextBlock Text="Sajam knjiga" FontWeight="SemiBold"/>
+            </StatusBarItem>
+            <Separator/>
+            <StatusBarItem>
+                <TextBlock x:Name="StatusTab"/>
+            </StatusBarItem>
+            <StatusBarItem HorizontalAlignment="Right">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock x:Name="StatusDatum"/>
+                    <TextBlock Text="   |   "/>
+                    <TextBlock x:Name="StatusVreme"/>
+                </StackPanel>
+            </StatusBarItem>
         </StatusBar>
 
         <!-- Tabovi sa tabelama -->
-        <TabControl x:Name="Tabovi">
+        <TabControl x:Name="Tabovi" SelectionChanged="Tabovi_SelectionChanged">
             <TabItem Header="Posetioci" x:Name="TabPosetioci">
                 <DataGrid x:Name="PosetiociDataGrid"
                           AutoGenerateColumns="False"

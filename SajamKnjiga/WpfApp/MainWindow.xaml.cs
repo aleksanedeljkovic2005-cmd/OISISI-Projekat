@@ -1,5 +1,7 @@
 ﻿using Core.DAO;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Threading;
 
 namespace WpfApp
 {
@@ -11,6 +13,13 @@ namespace WpfApp
 
             Width = SystemParameters.PrimaryScreenWidth * 0.75;
             Height = SystemParameters.PrimaryScreenHeight * 0.75;
+
+            // status bar: sat koji se osvezava svake sekunde
+            OsveziSat();
+            DispatcherTimer tajmer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(1) };
+            tajmer.Tick += (s, e) => OsveziSat();
+            tajmer.Start();
+            OsveziNazivTaba();
         }
 
         // ===== TOOLBAR (Aleksa) =====
@@ -116,6 +125,27 @@ namespace WpfApp
         private void About_Click(object sender, RoutedEventArgs e)
         {
             MessageBox.Show(this, "About – uskoro.", "Sajam knjiga");
+        }
+
+        // ===== STATUS BAR (Bogdan) =====
+
+        private void OsveziSat()
+        {
+            StatusDatum.Text = DateTime.Now.ToString("dd.MM.yyyy.");
+            StatusVreme.Text = DateTime.Now.ToString("HH:mm:ss");
+        }
+
+        private void OsveziNazivTaba()
+        {
+            if (StatusTab == null)
+                return;
+            if (Tabovi.SelectedItem is TabItem tab)
+                StatusTab.Text = tab.Header.ToString();
+        }
+
+        private void Tabovi_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            OsveziNazivTaba();
         }
     }
 }
