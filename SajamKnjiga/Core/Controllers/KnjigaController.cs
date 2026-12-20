@@ -86,13 +86,29 @@ namespace Core.Controllers
             if (postojeca == null)
                 return;
 
+            // ako je promenjen izdavac: knjiga se sklanja kod starog i dodaje kod novog
+            if (postojeca.IzdavacId != izmenjena.IzdavacId)
+            {
+                Izdavac? stari = izdavacDAO.NadjiPoId(postojeca.IzdavacId);
+                if (stari != null && stari.KnjigeIds.Remove(postojeca.Id))
+                    izdavacDAO.Izmeni(stari);
+
+                Izdavac? novi = izdavacDAO.NadjiPoId(izmenjena.IzdavacId);
+                if (novi != null && !novi.KnjigeIds.Contains(postojeca.Id))
+                {
+                    novi.KnjigeIds.Add(postojeca.Id);
+                    izdavacDAO.Izmeni(novi);
+                }
+
+                postojeca.IzdavacId = izmenjena.IzdavacId;
+            }
+
             postojeca.ISBN = izmenjena.ISBN;
             postojeca.Naziv = izmenjena.Naziv;
             postojeca.Zanr = izmenjena.Zanr;
             postojeca.GodinaIzdanja = izmenjena.GodinaIzdanja;
             postojeca.Cena = izmenjena.Cena;
             postojeca.BrojStrana = izmenjena.BrojStrana;
-
             knjigaDAO.Izmeni(postojeca);
         }
 

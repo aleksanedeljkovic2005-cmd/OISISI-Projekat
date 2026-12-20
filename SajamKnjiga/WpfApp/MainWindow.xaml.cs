@@ -146,6 +146,14 @@ namespace WpfApp
             }
             else if (Tabovi.SelectedItem == TabKnjige)
             {
+                if (IzabranaKnjiga == null)
+                {
+                    MessageBox.Show(this, "Izaberite knjigu u tabeli.", "Sajam knjiga",
+                                    MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                KnjigaWindow prozor = new KnjigaWindow(knjigaController, IzabranaKnjiga.Id) { Owner = this };
+                prozor.ShowDialog();
             }
         }
 
