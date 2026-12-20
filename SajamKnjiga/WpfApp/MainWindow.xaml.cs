@@ -20,6 +20,9 @@ namespace WpfApp
         public ObservableCollection<AutorDTO> Autori { get; } = new ObservableCollection<AutorDTO>();
         public AutorDTO? IzabraniAutor { get; set; }
         private readonly AutorController autorController = new AutorController();
+        public ObservableCollection<KnjigaDTO> Knjige { get; } = new ObservableCollection<KnjigaDTO>();
+        public KnjigaDTO? IzabranaKnjiga { get; set; }
+        private readonly KnjigaController knjigaController = new KnjigaController();
 
         public MainWindow()
         {
@@ -32,6 +35,7 @@ namespace WpfApp
             DataContext = this;
             posetilacController.Subscribe(this);
             autorController.Subscribe(this);
+            knjigaController.Subscribe(this);
             Update();
 
             // status bar: sat koji se osvezava svake sekunde
@@ -49,6 +53,7 @@ namespace WpfApp
         {
             OsveziPosetioce();
             OsveziAutore();
+            OsveziKnjige();
         }
 
         private void OsveziPosetioce()
@@ -58,12 +63,18 @@ namespace WpfApp
                 Posetioci.Add(new PosetilacDTO(p, posetilacController.NadjiAdresu(p.AdresaId)));
         }
 
-
         private void OsveziAutore()
         {
             Autori.Clear();
             foreach (Autor a in autorController.VratiSve())
                 Autori.Add(new AutorDTO(a, autorController.NadjiAdresu(a.AdresaId)));
+        }
+
+        private void OsveziKnjige()
+        {
+            Knjige.Clear();
+            foreach (Knjiga k in knjigaController.VratiSve())
+                Knjige.Add(new KnjigaDTO(k, knjigaController.NadjiIzdavaca(k.IzdavacId), knjigaController.AutoriKnjige(k)));
         }
 
         // ===== TOOLBAR (Aleksa) =====

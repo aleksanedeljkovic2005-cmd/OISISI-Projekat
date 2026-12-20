@@ -170,7 +170,16 @@
                 <DataGrid x:Name="KnjigeDataGrid"
                           AutoGenerateColumns="False"
                           SelectionMode="Single"
-                          IsReadOnly="True">
+                          IsReadOnly="True"
+                          ItemsSource="{Binding Knjige, UpdateSourceTrigger=PropertyChanged}"
+                          SelectedItem="{Binding IzabranaKnjiga, UpdateSourceTrigger=PropertyChanged}">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="*"/>
+                        <DataGridTextColumn Header="Naziv" Binding="{Binding Naziv}" Width="2*"/>
+                        <DataGridTextColumn Header="Cena" Binding="{Binding Cena}" Width="*"/>
+                        <DataGridTextColumn Header="Godina izdanja" Binding="{Binding GodinaIzdanja}" Width="*"/>
+                        <DataGridTextColumn Header="Žanr" Binding="{Binding Zanr}" Width="*"/>
+                    </DataGrid.Columns>
                 </DataGrid>
             </TabItem>
         </TabControl>
