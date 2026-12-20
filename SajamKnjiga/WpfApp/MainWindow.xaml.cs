@@ -110,6 +110,14 @@ namespace WpfApp
         {
             if (Tabovi.SelectedItem == TabPosetioci)
             {
+                if (IzabraniPosetilac == null)
+                {
+                    MessageBox.Show(this, "Izaberite posetioca u tabeli.", "Sajam knjiga",
+                                    MessageBoxButton.OK, MessageBoxImage.Information);
+                    return;
+                }
+                PosetilacWindow prozor = new PosetilacWindow(posetilacController, IzabraniPosetilac.Id) { Owner = this };
+                prozor.ShowDialog();
             }
             else if (Tabovi.SelectedItem == TabAutori)
             {

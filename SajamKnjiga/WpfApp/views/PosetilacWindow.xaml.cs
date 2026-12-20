@@ -9,6 +9,7 @@ namespace WpfApp.Views
     {
         public PosetilacDTO Posetilac { get; }
         private readonly PosetilacController controller;
+        private readonly bool izmena;   // false = dodavanje, true = izmena
 
         // dodavanje novog posetioca
         public PosetilacWindow(PosetilacController controller)
@@ -16,6 +17,23 @@ namespace WpfApp.Views
             InitializeComponent();
             this.controller = controller;
             Posetilac = new PosetilacDTO();
+            izmena = false;
+            Title = "Dodavanje posetioca";
+
+            StatusComboBox.ItemsSource = Enum.GetValues<StatusPosetioca>();
+            DataContext = this;
+        }
+
+        // izmena postojeceg posetioca
+        public PosetilacWindow(PosetilacController controller, int posetilacId)
+        {
+            InitializeComponent();
+            this.controller = controller;
+
+            Posetilac p = controller.NadjiPoId(posetilacId)!;
+            Posetilac = new PosetilacDTO(p, controller.NadjiAdresu(p.AdresaId));
+            izmena = true;
+            Title = "Izmena posetioca";
 
             StatusComboBox.ItemsSource = Enum.GetValues<StatusPosetioca>();
             DataContext = this;
@@ -30,7 +48,11 @@ namespace WpfApp.Views
                 return;
             }
 
-            controller.Dodaj(Posetilac.ToPosetilac(), Posetilac.ToAdresa());
+            if (izmena)
+                controller.Izmeni(Posetilac.ToPosetilac(), Posetilac.ToAdresa());
+            else
+                controller.Dodaj(Posetilac.ToPosetilac(), Posetilac.ToAdresa());
+
             DialogResult = true;   // zatvara dijalog
         }
 
