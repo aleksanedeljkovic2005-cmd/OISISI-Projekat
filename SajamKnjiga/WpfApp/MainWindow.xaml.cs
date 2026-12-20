@@ -81,6 +81,8 @@ namespace WpfApp
         {
             if (Tabovi.SelectedItem == TabPosetioci)
             {
+                PosetilacWindow prozor = new PosetilacWindow(posetilacController) { Owner = this };
+                prozor.ShowDialog();
             }
             else if (Tabovi.SelectedItem == TabAutori)
             {
