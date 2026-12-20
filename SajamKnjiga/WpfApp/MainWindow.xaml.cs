@@ -115,6 +115,8 @@ namespace WpfApp
             }
             else if (Tabovi.SelectedItem == TabKnjige)
             {
+                KnjigaWindow prozor = new KnjigaWindow(knjigaController) { Owner = this };
+                prozor.ShowDialog();
             }
         }
 
